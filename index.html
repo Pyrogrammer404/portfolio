@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090d;
+  --surface: #0d1117;
+  --surface2: #131a23;
+  --border: #1c2a38;
+  --college: #f0a500;
+  --college-dim: rgba(240,165,0,0.12);
+  --hw: #00c896;
+  --hw-dim: rgba(0,200,150,0.12);
+  --jg: #e0445a;
+  --jg-dim: rgba(224,68,90,0.12);
+  --text: #dce8f4;
+  --muted: #4d6b88;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 1000; opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(7,9,13,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.college { color: var(--college); }
+.nav-links a.hitwicket { color: var(--hw); }
+.nav-links a.junglee { color: var(--jg); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 4rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.hero-name span { display: block; }
+.hero-name .line2 { color: var(--muted); }
+.hero-desc {
+  max-width: 520px;
+  color: var(--muted); font-size: 0.9rem;
+  margin-bottom: 3rem; line-height: 1.8;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 4rem; }
+.tag {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--muted);
+  background: var(--surface);
+}
+.hero-chapters { display: flex; gap: 1rem; flex-wrap: wrap; }
+.chapter-pill {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 2px;
+  font-size: 0.75rem; font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+}
+.chapter-pill:hover { opacity: 0.8; }
+.chapter-pill.college { background: var(--college-dim); border: 1px solid var(--college); color: var(--college); }
+.chapter-pill.hitwicket { background: var(--hw-dim); border: 1px solid var(--hw); color: var(--hw); }
+.chapter-pill.junglee { background: var(--jg-dim); border: 1px solid var(--jg); color: var(--jg); }
+
+.hero-grid {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(12, 1fr);
+  gap: 2px; opacity: 0.07; pointer-events: none;
+}
+.hero-grid-cell {
+  background: var(--text);
+  animation: pulse 3s ease-in-out infinite;
+}
+.hero-grid-cell:nth-child(3n) { animation-delay: 0.5s; }
+.hero-grid-cell:nth-child(5n) { animation-delay: 1s; }
+.hero-grid-cell:nth-child(7n) { animation-delay: 1.5s; }
+@keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 4rem;
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 40px; height: 1px;
+  background: var(--muted);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100%{width:20px;opacity:0.3} 50%{width:50px;opacity:1} }
+
+/* CHAPTER HEADER */
+.chapter-header {
+  padding: 6rem 4rem 3rem;
+  position: relative;
+}
+.chapter-label {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1;
+}
+.chapter-meta {
+  margin-top: 1.2rem;
+  font-size: 0.8rem; color: var(--muted);
+  max-width: 600px; line-height: 1.8;
+}
+.chapter-divider {
+  height: 1px;
+  margin: 0 4rem;
+  opacity: 0.3;
+}
+
+/* PROJECT CARD */
+.project {
+  margin: 0 4rem 3rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.project.visible { opacity: 1; transform: translateY(0); }
+
+.project-header {
+  padding: 1.8rem 2rem;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.project-header:hover { background: var(--surface2); }
+.project.open .project-header { border-bottom-color: var(--border); }
+
+.project-num {
+  font-size: 0.65rem; letter-spacing: 0.1em; color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.project-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.tool-tag {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.65rem; letter-spacing: 0.06em;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.project-toggle {
+  font-size: 1.2rem; color: var(--muted);
+  transition: transform 0.3s;
+  flex-shrink: 0; margin-top: 0.2rem;
+}
+.project.open .project-toggle { transform: rotate(45deg); }
+
+.project-body {
+  display: none;
+  padding: 0;
+}
+.project.open .project-body { display: block; }
+
+.qa-section {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.qa-section:last-child { border-bottom: none; }
+.qa-q {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.6rem;
+}
+.qa-a {
+  font-size: 0.85rem; line-height: 1.8;
+  color: var(--text);
+}
+.qa-a.highlight {
+  font-size: 0.9rem;
+  padding: 1rem 1.2rem;
+  border-radius: 3px;
+  border-left: 3px solid;
+}
+
+/* result metrics */
+.metric-row {
+  display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.8rem;
+}
+.metric {
+  padding: 0.6rem 1.1rem;
+  border-radius: 3px;
+  font-size: 0.8rem; font-weight: 600;
+  border: 1px solid;
+}
+
+/* CHAPTER COLORS */
+.college .chapter-label,
+.college .chapter-title { color: var(--college); }
+.college .chapter-divider { background: var(--college); }
+.college .project-header:hover { border-left: 3px solid var(--college); }
+.college .tool-tag { border-color: var(--college); color: var(--college); background: var(--college-dim); }
+.college .qa-a.highlight { background: var(--college-dim); border-color: var(--college); }
+.college .metric { border-color: var(--college); color: var(--college); background: var(--college-dim); }
+.college .project-name { color: var(--text); }
+
+.hitwicket .chapter-label,
+.hitwicket .chapter-title { color: var(--hw); }
+.hitwicket .chapter-divider { background: var(--hw); }
+.hitwicket .project-header:hover { border-left: 3px solid var(--hw); }
+.hitwicket .tool-tag { border-color: var(--hw); color: var(--hw); background: var(--hw-dim); }
+.hitwicket .qa-a.highlight { background: var(--hw-dim); border-color: var(--hw); }
+.hitwicket .metric { border-color: var(--hw); color: var(--hw); background: var(--hw-dim); }
+
+.junglee .chapter-label,
+.junglee .chapter-title { color: var(--jg); }
+.junglee .chapter-divider { background: var(--jg); }
+.junglee .project-header:hover { border-left: 3px solid var(--jg); }
+.junglee .tool-tag { border-color: var(--jg); color: var(--jg); background: var(--jg-dim); }
+.junglee .qa-a.highlight { background: var(--jg-dim); border-color: var(--jg); }
+.junglee .metric { border-color: var(--jg); color: var(--jg); background: var(--jg-dim); }
+
+/* CONTACT */
+#contact {
+  margin: 6rem 4rem 2rem;
+  padding: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem; font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.contact-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.contact-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text); text-decoration: none;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  background: var(--surface2);
+}
+.contact-link:hover { border-color: var(--text); background: var(--border); }
+
+/* FOOTER */
+footer {
+  padding: 2rem 4rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer span { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+
+/* CHAPTER SECTION WRAPPER */
+.chapter-section { padding-bottom: 4rem; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeUp 0.6s ease both; }
+.hero-name    { animation: fadeUp 0.6s ease 0.15s both; }
+.hero-desc    { animation: fadeUp 0.6s ease 0.3s both; }
+.hero-tags    { animation: fadeUp 0.6s ease 0.45s both; }
+.hero-chapters{ animation: fadeUp 0.6s ease 0.6s both; }
+
+@media (max-width: 700px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  #hero, .chapter-header { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .project, .chapter-divider, #contact { margin-left: 1.5rem; margin-right: 1.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  .hero-grid { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DA / Portfolio</div>
+  <div class="nav-links">
+    <a href="#college" class="college">College</a>
+    <a href="#hitwicket" class="hitwicket">Hitwicket</a>
+    <a href="#junglee" class="junglee">Junglee</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid" aria-hidden="true">
+    <script>
+      document.write(Array(96).fill('<div class="hero-grid-cell"></div>').join(''));
+    </script>
+  </div>
+  <p class="hero-eyebrow">Mid-level Data Analyst · 3 Years Experience</p>
+  <h1 class="hero-name">
+    <span class="line1">Shivang Parnami</span>
+    <span class="line2">Data Analyst.</span>
+  </h1>
+  <p class="hero-desc">
+    I turn raw data into decisions. From esports fantasy platforms to mobile gaming economies — here's the story of how I've thought, built, and grown across three chapters of my career.
+  </p>
+  <div class="hero-tags">
+    <span class="tag">SQL</span>
+    <span class="tag">Python</span>
+    <span class="tag">Looker Studio</span>
+    <span class="tag">Tableau / Power BI</span>
+    <span class="tag">Excel</span>
+    <span class="tag">BigQuery</span>
+    <span class="tag">Databricks</span>
+    <span class="tag">A/B Testing</span>
+  </div>
+  <div class="hero-chapters">
+    <a href="#college" class="chapter-pill college">① College Projects</a>
+    <a href="#hitwicket" class="chapter-pill hitwicket">② Hitwicket · 2023–2025</a>
+    <a href="#junglee" class="chapter-pill junglee">③ Junglee · 2025</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CHAPTER 1: COLLEGE
+════════════════════════════════════ -->
+<div class="chapter-section college" id="college">
+  <div class="chapter-header">
+    <p class="chapter-label">Chapter 01</p>
+    <h2 class="chapter-title">College Projects</h2>
+    <p class="chapter-meta">
+      Before entering the industry, I built real products from scratch — an esports fantasy platform, a team-drafting tool, and a data visualization project — each sharpening a different muscle.
+    </p>
+  </div>
+  <div class="chapter-divider"></div>
+
+  <!-- PROJECT: CrustPlay -->
+  <div class="project college" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">01 / College</div>
+        <div class="project-name">CrustPlay — Esports Fantasy Platform</div>
+        <div class="project-tools">
+          <span class="tool-tag">Flutter</span>
+          <span class="tool-tag">Figma</span>
+          <span class="tool-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this built?</div>
+        <div class="qa-a">India's esports market was rising fast in 2018, especially around PUBG Mobile — but no fantasy platform existed for it. Inspired by Dream11, our goal was to monetize this untapped market by letting users bet on player kills and team positions before tournament matches.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">I was responsible for the entire frontend of the mobile application. I designed the UI/UX in Figma first, defining flows and screens, then developed the application using Flutter. This was my first production mobile app shipped to real users.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Flutter</span><span class="tool-tag">Figma</span><span class="tool-tag">UI/UX Design</span><span class="tool-tag">Mobile Development</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Biggest challenge & how I overcame it</div>
+        <div class="qa-a">I had zero prior experience in either Flutter or Figma. I enrolled in Udemy courses through my college account and supplemented with YouTube tutorials for debugging and concept clarity. Learning two new tools simultaneously while building a real product was intense — but it worked.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Zero marketing. Zero sponsors. Still crushed it.
+          <div class="metric-row">
+            <span class="metric">1,000+ downloads in Week 1</span>
+            <span class="metric">₹9,500 highest bet pool</span>
+            <span class="metric">~400 users in a single bet</span>
+          </div>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I'd do differently</div>
+        <div class="qa-a">I'd use AI-assisted learning to ramp up on new tools far faster, freeing up more time to iterate on the product design and the bet mechanics system.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I learned</div>
+        <div class="qa-a">That user adoption is possible without a big budget — if the idea is well-timed and solves a real gap in the market. I also discovered how much I enjoy the intersection of product and data.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT: LoL Draft Simulator -->
+  <div class="project college" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">02 / College</div>
+        <div class="project-name">League of Legends Draft Simulator</div>
+        <div class="project-tools">
+          <span class="tool-tag">HTML/CSS/JS</span>
+          <span class="tool-tag">Figma</span>
+          <span class="tool-tag">Google Sheets</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this built?</div>
+        <div class="qa-a">League of Legends Wild Rift had just launched, and players playing against each other in friendlies had to manually handle the drafting process before each match. Inspired by Clash Royale's draft system, we wanted to automate and streamline this — reducing pre-match friction so players could get to the game faster.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">I built the frontend of the web app using HTML, CSS, and JavaScript. Beyond development, I also handled product analytics — tracking user navigation using Google Sheets to identify drop-off points and ensure users weren't churning before completing a draft.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">HTML/CSS/JS</span><span class="tool-tag">Figma</span><span class="tool-tag">Google Sheets</span><span class="tool-tag">Product Analytics</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Biggest challenge & how I overcame it</div>
+        <div class="qa-a">Team mismanagement left me with a very compressed timeline to finish the project. This was during COVID, so I balanced it alongside online classes — pulling multiple all-nighters to meet the deadline. I delivered just in time.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Despite the game not launching in India (and the site running for just 3 months), traction was real.
+          <div class="metric-row">
+            <span class="metric">1,500 users/day peak footfall</span>
+            <span class="metric">Max 13 simultaneous drafts</span>
+          </div>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I'd do differently</div>
+        <div class="qa-a">Better team structure from day one — clear ownership, task division, and milestones. The technical execution was fine; it was the project management that cost us time.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I learned</div>
+        <div class="qa-a">Early-stage product tracking doesn't need complex tools — even a Google Sheet can surface meaningful insights. And that coordination is just as important as code.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT: IPLviz -->
+  <div class="project college" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">03 / College</div>
+        <div class="project-name">IPLviz — Fan Loyalty Sentiment Analysis</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">NLP</span>
+          <span class="tool-tag">scikit-learn</span>
+          <span class="tool-tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Context — What is the IPL?</div>
+        <div class="qa-a">The Indian Premier League (IPL) is the world's most-watched cricket league — think of it as the NBA of cricket. Teams represent Indian cities/states, and fan loyalty is fierce. The question I wanted to answer: which team has fans who cheer regardless of geography?</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Why was this built?</div>
+        <div class="qa-a">A personal curiosity project in my 3rd year — I wanted to quantify which IPL team had the most loyal fanbase by comparing sentiment from fans in the team's home state vs. fans from elsewhere in India.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">I scraped 100,000+ tweets and Reddit messages using APIs, then applied NLP sentiment analysis to classify each into 6 buckets: highly negative, slightly negative, neutral, slightly positive, highly positive, and uncertain. I then visualized trends using Matplotlib and Seaborn, including most-common words and most-popular players per team.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">NLP</span><span class="tool-tag">scikit-learn</span><span class="tool-tag">Seaborn</span><span class="tool-tag">Matplotlib</span><span class="tool-tag">Web Scraping</span><span class="tool-tag">Twitter API</span><span class="tool-tag">Reddit API</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Biggest challenge</div>
+        <div class="qa-a">Relatively straightforward in terms of technical implementation — the pipeline from scraping to visualization was well-defined. The main effort was cleaning and normalising the volume of social media data.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">93% course grade</span>
+            <span class="metric">100,000+ data points analysed</span>
+          </div>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I'd do differently</div>
+        <div class="qa-a">Move beyond Jupyter Notebook for visualization — tools like Tableau or Looker Studio would have made the findings far more shareable and interactive for a wider audience.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">What I learned</div>
+        <div class="qa-a">The foundations of data visualization, NLP pipelines, and how to turn a personal curiosity into a structured analytical project. This planted the seed for my career in data.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END COLLEGE -->
+
+<!-- ═══════════════════════════════════
+     CHAPTER 2: HITWICKET
+════════════════════════════════════ -->
+<div class="chapter-section hitwicket" id="hitwicket">
+  <div class="chapter-header">
+    <p class="chapter-label">Chapter 02</p>
+    <h2 class="chapter-title">Hitwicket</h2>
+    <p class="chapter-meta">
+      Feb 2023 – Feb 2025 · Data Analyst<br><br>
+      Hitwicket is an Indian mobile game startup built around cricket — players pick numbers (runs), each carrying a probability of success, with powerups for both batsmen and bowlers. As one of a small data team at a startup, I wore many hats: marketing, new user experience, monetization, product, and tech. Here's what I built.
+    </p>
+  </div>
+  <div class="chapter-divider"></div>
+
+  <!-- HW PROJECT 1: Data Pipelines -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">01 / Hitwicket</div>
+        <div class="project-name">Optimized Data Pipelines for Enhanced Performance</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">BigQuery</span>
+          <span class="tool-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">Daily processes — updating DAU CSVs, running feather files, querying payment data — were eating significant time every single day. Slow pipelines meant a slower team, and any breakage took too long to diagnose and fix.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">I audited the existing codebase, rewrote functions to reduce computational overhead, changed the logic in several key segments, and removed irrelevant legacy code across the BigQuery, CSV, and MongoDB retrieval workflows.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">BigQuery</span><span class="tool-tag">MongoDB</span><span class="tool-tag">Data Engineering</span><span class="tool-tag">Code Optimisation</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Dramatic reductions in daily overhead time.
+          <div class="metric-row">
+            <span class="metric">Feather runtime: 2.5 min → 15 sec</span>
+            <span class="metric">DAU CSV update: 15 min → 3 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HW PROJECT 2: CTR Dashboard -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">02 / Hitwicket</div>
+        <div class="project-name">Feature CTR Dashboard for Engagement Tracking</div>
+        <div class="project-tools">
+          <span class="tool-tag">Looker Studio</span>
+          <span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">After any AB test or feature change, checking engagement metrics required writing new ad-hoc code — which was rarely the data team's top priority. AB tests were running for extended periods with no results being reviewed, leaving product decisions in the dark.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Built a Looker Studio dashboard tracking CTA rates, feature adoption, and next-day retention for every major feature. Kept it live and updated it with each significant feature addition, removal, or change.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Looker Studio</span><span class="tool-tag">BigQuery</span><span class="tool-tag">Dashboard Design</span><span class="tool-tag">Product Analytics</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">The dashboard became a go-to tool for stakeholders and the product team, directly enabling faster, data-driven decisions on feature development.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 3: Matchmaking AB Tests -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">03 / Hitwicket</div>
+        <div class="project-name">Improved MDAU via Matchmaking AB Tests</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">A/B Testing</span>
+          <span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">MDAU (Matches Played per Daily Active User) was a core north-star metric. Improving it meant more engaged players, better retention, and a healthier game economy. The existing matchmaking system wasn't optimised for engagement or fairness.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Inspired by matchmaking systems in Call of Duty and Brawl Stars, I designed and ran 6 distinct AB tests sequentially, each closed within a month before iterating:
+          <ul style="margin-top:0.8rem; padding-left:1.2rem; line-height:2">
+            <li><strong>Power-based MM</strong> — opponent matched within &lt;5% of home power</li>
+            <li><strong>Percentile-based MM</strong> — opponent within &lt;5 percentiles</li>
+            <li><strong>Anchor-based MM</strong> — matched to league average power (2 difficulty variants)</li>
+            <li><strong>Probability-based MM</strong> — dynamic easy/normal/hard/extreme system using MMR rules</li>
+            <li><strong>New User MM</strong> — rigged first 15 matches across 4 variants to smooth onboarding</li>
+            <li><strong>Mode Change MM</strong> — gave team control over difficulty distribution</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">A/B Testing</span><span class="tool-tag">BigQuery</span><span class="tool-tag">Experiment Design</span><span class="tool-tag">Cohort Analysis</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">MDAU +1 (~25% increase)</span>
+            <span class="metric">New user retention: significantly improved</span>
+            <span class="metric">All match-related metrics up</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HW PROJECT 4: Churn Sankey -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">04 / Hitwicket</div>
+        <div class="project-name">New User Churn Sankey Analysis</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">Sankey Visualization</span>
+          <span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">A significant chunk of new users were churning within their first day, leading to very low D1 retention. We needed to pinpoint exactly where in the new user journey people were dropping off.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Working alongside a senior data analyst, I mapped 25 major steps in the first-time user experience (FTUE) and built a Sankey graph to visualize the flow — and dropout — between each step. This let us see where the walls were.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">Funnel Analysis</span><span class="tool-tag">Sankey Charts</span><span class="tool-tag">BigQuery</span><span class="tool-tag">FTUE Analysis</span>
+        </div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">Identified that the first 3 matches were the single biggest churn point. This directly triggered a dedicated FTUE AB test from the product team targeting those exact matches.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 5: Alerts Mailer -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">05 / Hitwicket</div>
+        <div class="project-name">New User Metrics Alert Mailer</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">BigQuery</span>
+          <span class="tool-tag">Email Automation</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">Metric drops caused by bugs or product issues were often caught too late — especially for new users, who are most sensitive to a bad experience. I took the initiative to own the new user alerting side of this problem.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Wrote a Python script that ran daily, comparing key new user metrics (D0, D1, D3 retention, engagement time, matches played, RPI, PUC, and more) against yesterday, last week, and last month. The script sent an automated email each morning with commentary on why each metric was up or down.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">BigQuery</span><span class="tool-tag">Email Automation</span><span class="tool-tag">Retention Analysis</span><span class="tool-tag">Monetization Metrics</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">Caught a critical iOS bug where users couldn't tap "Pay" in the latest version — an Apple-side issue that would have silently killed monetization for new iOS users without this system in place.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 6: Invites -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">06 / Hitwicket</div>
+        <div class="project-name">Invites Mailer & Dashboard</div>
+        <div class="project-tools">
+          <span class="tool-tag">Looker Studio</span>
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">A new invites system had just launched and stakeholders needed clear, real-time visibility into its adoption and health — without requesting ad-hoc queries from the data team every time.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Built a Looker Studio dashboard and a weekly mailer tracking invites sent, invites accepted, downstream engagement of invited users, and fraud signals — checking for players who were exploiting loopholes to invite themselves.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Looker Studio</span><span class="tool-tag">Python</span><span class="tool-tag">Fraud Detection</span><span class="tool-tag">BigQuery</span><span class="tool-tag">Stakeholder Reporting</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Invites adoption was 3× the prediction.
+          <div class="metric-row">
+            <span class="metric">15% adoption (predicted: 5%)</span>
+            <span class="metric">Early changes enabled by dashboard insights</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 7: Fraud Detection -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">07 / Hitwicket</div>
+        <div class="project-name">User Fraud Detection System</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">Players had been exploiting the season pass gacha box to gain unfair advantages — extracting far more resources than intended. This damaged game economy and the experience for honest players.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Built a monthly Python script comparing expected vs. observed rewards per player across all gacha box openings. Added a manual tracking layer for previously flagged players or known exploiters to monitor ongoing behaviour.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">Statistical Analysis</span><span class="tool-tag">Fraud Detection</span><span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">43 exploiters caught</span>
+            <span class="metric"> 51,000 GBP worth of items exploited in 6 months</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 8: New User Economy -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">08 / Hitwicket</div>
+        <div class="project-name">New User Economy Revamp</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">A/B Testing</span>
+          <span class="tool-tag">Cohort Analysis</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">New user monetization was low. The hypothesis was that new users had too many free resources, reducing their motivation to purchase. By creating an intentional scarcity, we could drive organic purchase behaviour.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Ran a series of AB tests reducing one resource at a time from major early-game sources, then tracked engagement and monetization per cohort to understand the sensitivity of each resource type to monetization lift.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">A/B Testing</span><span class="tool-tag">Python</span><span class="tool-tag">Cohort Analysis</span><span class="tool-tag">Monetization Analysis</span><span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">+23% repeat purchases</span>
+            <span class="metric">-18% attrition</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 9: LiveOps -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">09 / Hitwicket</div>
+        <div class="project-name">LiveOps Event Analysis — Alliance Championship</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">Cohort Analysis</span>
+          <span class="tool-tag">User Research</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">After each live event, we needed to understand what worked and what didn't — both for player experience and monetization. The Alliance Championship was our biggest recurring event and needed continuous improvement.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Performed cohort-level analysis on engagement and monetization by player segment, and ran structured user interviews to capture qualitative pain points alongside the quantitative data.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Python</span><span class="tool-tag">Cohort Analysis</span><span class="tool-tag">User Interviews</span><span class="tool-tag">Revenue Analysis</span><span class="tool-tag">BigQuery</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Identified a major pay-to-win skew at the top. After reducing it in the next event:
+          <div class="metric-row">
+            <span class="metric">ARP: ₹756 → ₹809 (+₹53)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HW PROJECT 10: Firefighting -->
+  <div class="project hitwicket" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">10 / Hitwicket</div>
+        <div class="project-name">Firefighting Bugs & Root Cause Analysis</div>
+        <div class="project-tools">
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">Funnel Analysis</span>
+          <span class="tool-tag">User Interviews</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">Small issues were causing disproportionate negative reviews — even minor inconveniences led to Play Store ratings dropping. User churn and dissatisfaction needed a systematic response, not just ad-hoc fixes.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Led multiple 0-to-1 investigations: user interviews to surface the issue, funnel analysis to pinpoint root cause, then cross-functional discussions with tech, product, marketing, and stakeholders to align on a fix and prevention strategy.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Funnel Analysis</span><span class="tool-tag">User Interviews</span><span class="tool-tag">Root Cause Analysis</span><span class="tool-tag">Cross-functional Communication</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">Play Store rating: 4.2 → 4.4</span>
+            <span class="metric">Multiple bugs pinpointed and resolved</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- END HITWICKET -->
+
+<!-- ═══════════════════════════════════
+     CHAPTER 3: JUNGLEE
+════════════════════════════════════ -->
+<div class="chapter-section junglee" id="junglee">
+  <div class="chapter-header">
+    <p class="chapter-label">Chapter 03</p>
+    <h2 class="chapter-title">Junglee Games</h2>
+    <p class="chapter-meta">
+      Feb 2025 – Aug 2025 · Data Analyst, Junglee Howzat Team<br><br>
+      Junglee Games is the Indian subsidiary of Flutter Entertainment — one of the world's largest online gaming companies. Junglee Howzat is a real-money fantasy cricket platform. My tenure was short for two significant reasons: the Indian government shut down the industry segment in July 2025, triggering mass layoffs — and I had been accepted to King's College London for an MSc in Data Science. Here's what I built in those 6 months.
+    </p>
+  </div>
+  <div class="chapter-divider"></div>
+
+  <!-- JG PROJECT 1: Referrals -->
+  <div class="project junglee" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">01 / Junglee</div>
+        <div class="project-name">Referral System Launch & Management</div>
+        <div class="project-tools">
+          <span class="tool-tag">Databricks</span>
+          <span class="tool-tag">A/B Testing</span>
+          <span class="tool-tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">Users were already organically inviting friends via WhatsApp and word of mouth — but the company wasn't capturing any of that value. Formalising and incentivising referrals was a clear opportunity to monetize existing social behaviour.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">As the primary analyst POC for the referral system (alongside a Product Manager), I designed and suggested multiple AB tests across three dimensions: the referral flow UX, the reward economy, and the incentive structure for both referrer and referee.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Databricks</span><span class="tool-tag">SQL</span><span class="tool-tag">A/B Testing</span><span class="tool-tag">Experiment Design</span><span class="tool-tag">Growth Analysis</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">15,000 new users in 2 weeks</span>
+            <span class="metric">£2,500+ incremental revenue</span>
+            <span class="metric">Significant organic reach boost</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JG PROJECT 2: Dashboards -->
+  <div class="project junglee" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">02 / Junglee</div>
+        <div class="project-name">Databricks Dashboards for Product Metrics</div>
+        <div class="project-tools">
+          <span class="tool-tag">Databricks</span>
+          <span class="tool-tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">The product team had to request dashboards from the data engineering team — a slow process. Databricks offered a faster, more flexible alternative that I could own directly.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Completed multiple Databricks online courses to build proficiency, then independently built 7 dashboards covering all major product metrics used by the product team and senior stakeholders.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Databricks</span><span class="tool-tag">SQL</span><span class="tool-tag">Dashboard Design</span><span class="tool-tag">Self-directed Learning</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">7 production dashboards actively used by the product team and stakeholders for data-driven decision making, eliminating dependency on data engineering for routine metric checks.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JG PROJECT 3: IPL Offers -->
+  <div class="project junglee" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">03 / Junglee</div>
+        <div class="project-name">IPL Cohort Offers & D0 Monetization</div>
+        <div class="project-tools">
+          <span class="tool-tag">Databricks</span>
+          <span class="tool-tag">SQL</span>
+          <span class="tool-tag">User Segmentation</span>
+          <span class="tool-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Context — What is the IPL?</div>
+        <div class="qa-a">The Indian Premier League is the world's most-watched cricket tournament — a massive seasonal event that drives peak traffic and spending across cricket-related apps in India.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">During IPL, most monetization offers were triggered on Day 2 of a user's journey — but a large proportion of users were churning before they ever reached Day 2. The D0 window was being wasted.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Shifted key Day 2 offers to Day 1 by adjusting their reward structures and prerequisite conditions. Added new Day 2 offers to compensate. Also ran AB tests on price points and reward structures across early user cohorts, segmented by user profile.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">User Segmentation</span><span class="tool-tag">A/B Testing</span><span class="tool-tag">Databricks</span><span class="tool-tag">SQL</span><span class="tool-tag">Monetization Strategy</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          <div class="metric-row">
+            <span class="metric">+23% new-user purchase conversion</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JG PROJECT 4: User Behaviour -->
+  <div class="project junglee" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">04 / Junglee</div>
+        <div class="project-name">User Behaviour & Conversion Funnel Analysis</div>
+        <div class="project-tools">
+          <span class="tool-tag">Databricks</span>
+          <span class="tool-tag">SQL</span>
+          <span class="tool-tag">Cohort Analysis</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">To build a comprehensive picture of how different types of users interact with each feature — and to understand the specific journey from free-to-play to first purchase.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Segmented users into three cohorts based on total money invested, then measured feature adoption and engagement per cohort. Separately mapped the full conversion funnel to identify the friction point where free users were stalling before converting.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">Cohort Analysis</span><span class="tool-tag">Funnel Analysis</span><span class="tool-tag">Databricks</span><span class="tool-tag">SQL</span><span class="tool-tag">User Segmentation</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Identified a specific pain point at Match 3, caused by free money distorting user expectations. Retention improved as a result.
+          <div class="metric-row">
+            <span class="metric">+15% retention improvement</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JG PROJECT 5: Social Features -->
+  <div class="project junglee" data-project>
+    <div class="project-header" onclick="toggleProject(this)">
+      <div>
+        <div class="project-num">05 / Junglee</div>
+        <div class="project-name">Social Features — Achievements & Chat</div>
+        <div class="project-tools">
+          <span class="tool-tag">Databricks</span>
+          <span class="tool-tag">SQL</span>
+          <span class="tool-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="project-toggle">+</div>
+    </div>
+    <div class="project-body">
+      <div class="qa-section">
+        <div class="qa-q">Why was this done?</div>
+        <div class="qa-a">To increase social stickiness — giving players reasons to interact with each other, build identity within the app, and return more frequently. Inspired by the social layers in 8 Ball Pool and Clash of Clans.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">How did I implement it?</div>
+        <div class="qa-a">Ran AB tests introducing both Achievements and Chat features to small user cohorts first. Measured interaction rates, impact on core game metrics, and adoption before recommending full rollout.</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-q">Skills used</div>
+        <div class="project-tools" style="margin-top:0.3rem">
+          <span class="tool-tag">A/B Testing</span><span class="tool-tag">Feature Analysis</span><span class="tool-tag">Databricks</span><span class="tool-tag">SQL</span><span class="tool-tag">Engagement Metrics</span>
+        </div>
+      </div>
+
+      <div class="qa-section">
+        <div class="qa-q">Result</div>
+        <div class="qa-a highlight">
+          Far exceeded expectations.
+          <div class="metric-row">
+            <span class="metric">Chat adoption: 18%</span>
+            <span class="metric">Achievements adoption: 38%</span>
+            <span class="metric">Session length: +10%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- END JUNGLEE -->
+
+<!-- CONTACT -->
+<section id="contact">
+  <p style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)">Get in touch</p>
+  <h2 class="contact-title">Let's connect.</h2>
+  <p style="font-size:0.85rem;color:var(--muted);max-width:420px;line-height:1.8">
+    Currently pursuing an MSc in Data Science at King's College London. Open to opportunities, collaborations, and conversations about data, games, or anything in between.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:parnamishivang@email.com" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      parnamishivang@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/shivang-parnami/" target="_blank" class="contact-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Built with intention. Designed by Shivang Parnami.</span>
+  <span>© 2025 · Data Analyst Portfolio</span>
+</footer>
+
+<script>
+  // Toggle project accordion
+  function toggleProject(header) {
+    const project = header.closest('[data-project]');
+    project.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('[data-project]').forEach(p => observer.observe(p));
+</script>
+</body>
+</html>
